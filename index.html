@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meraki — Jornal do Grêmio Estudantil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO DO JORNAL -->
+  <header class="cabecalho">
+    <div class="cabecalho-topo">
+      <span class="edicao" id="edicao-texto"></span>
+      <div class="cabecalho-data" id="data-hoje"></div>
+    </div>
+
+    <div class="cabecalho-titulo">
+      <div class="linha-decorativa"></div>
+      <h1 class="nome-jornal" id="nome-jornal"></h1>
+      <div class="linha-decorativa"></div>
+    </div>
+
+    <div class="cabecalho-slogan">
+      <span id="slogan-jornal"></span>
+      <span class="separador">·</span>
+      <span id="escola-jornal" class="escola-link" title="Clique para ver a localização da escola"></span>
+    </div>
+
+    <!-- MENU DE CATEGORIAS -->
+    <nav class="categorias-nav">
+      <button class="cat-btn ativo" data-cat="TUDO">Tudo</button>
+      <button class="cat-btn" data-cat="GRÊMIO">Grêmio</button>
+      <button class="cat-btn" data-cat="CULTURA">Cultura</button>
+      <button class="cat-btn" data-cat="ESPORTES">Esportes</button>
+      <button class="cat-btn" data-cat="ESCOLA">Escola</button>
+      <button class="cat-btn" data-cat="OPINIÃO">Opinião</button>
+      <button class="cat-btn" data-cat="TECNOLOGIA">Tecnologia</button>
+    </nav>
+
+    <div class="nova-publicacao-container">
+      <button class="botao-nova-publicacao" id="botao-nova-publicacao">+ Nova publicação</button>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL DE NOTÍCIAS -->
+  <main class="jornal-main" id="jornal-main">
+    <!-- Conteúdo gerado pelo JavaScript -->
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <div class="rodape-inner">
+      <div class="rodape-nome" id="rodape-nome"></div>
+      <p class="rodape-texto">Produzido com  pelo Grêmio Estudantil · Todos os direitos reservados aos alunos</p>
+      <p class="rodape-dica">✏️ Site feito por Nicolas Mellico da Silva</p>
+    </div>
+  </footer>
+
+  <!-- MODAL PARA LER NOTÍCIA COMPLETA -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-fechar" id="modal-fechar">✕</button>
+      <div class="modal-categoria" id="modal-categoria"></div>
+      <h2 class="modal-titulo" id="modal-titulo"></h2>
+      <p class="modal-subtitulo" id="modal-subtitulo"></p>
+      <div class="modal-meta">
+        <span id="modal-autor"></span>
+        <span class="separador">·</span>
+        <span id="modal-data"></span>
+      </div>
+      <button class="botao-excluir" id="modal-excluir">Excluir notícia</button>
+      <div class="modal-linha"></div>
+      <div class="modal-texto" id="modal-texto"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PARA CRIAR NOVA PUBLICAÇÃO -->
+  <div class="modal-overlay" id="modal-form-overlay">
+    <div class="modal-box">
+      <button class="modal-fechar" id="modal-form-fechar">✕</button>
+      <div class="modal-categoria">Nova publicação</div>
+      <h2 class="modal-titulo">Conte sua notícia</h2>
+
+      <form id="form-nova-noticia" class="form-nova-noticia">
+        <label>
+          Categoria
+          <select id="input-categoria">
+            <option value="GRÊMIO">GRÊMIO</option>
+            <option value="CULTURA">CULTURA</option>
+            <option value="ESPORTES">ESPORTES</option>
+            <option value="ESCOLA">ESCOLA</option>
+            <option value="OPINIÃO">OPINIÃO</option>
+            <option value="TECNOLOGIA">TECNOLOGIA</option>
+          </select>
+        </label>
+
+        <label>
+          Título
+          <input type="text" id="input-titulo" placeholder="Digite o título da notícia" required />
+        </label>
+
+        <label>
+          Subtítulo
+          <input type="text" id="input-subtitulo" placeholder="Digite um subtítulo curto" required />
+        </label>
+
+        <label>
+          Autor
+          <input type="text" id="input-autor" placeholder="Nome do autor" required />
+        </label>
+
+        <label>
+          Texto
+          <textarea id="input-texto" placeholder="Escreva o texto completo da notícia" required></textarea>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="input-destaque" />
+          Publicar como destaque
+        </label>
+
+        <button type="submit" class="botao-enviar">Publicar notícia</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="noticias.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
